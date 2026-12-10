@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the two parameters vanish together and the path count is one by the empty-word convention.",
+      "clause": "diagonal-count",
+      "conclusion": "The defined sequence counts the same first-zero paths as the A263159 main diagonal in A263160.",
+      "definitions": "The first argument of paths is the dimension and the second argument is the common starting height.",
+      "dependencies": "The definition uses the finite path count on ordered words in lines 16–19.",
+      "hypotheses": "The diagonal count sets both natural parameters equal to the index n.",
+      "nonvacuity": "At every positive diagonal index, repeating the step of all coordinates n times gives an admissible word.",
+      "quantifiers": "The index ranges over every natural number, including zero for the count definition.",
+      "scope_and_credit": "A263160 FORMULA identifies the main diagonal, and the limit conjecture is due to Václav Kotěšovec.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no nonempty step when d is zero, and a singleton subset is allowed at positive dimension.",
+      "clause": "labelled-step",
+      "conclusion": "Counting memberships in the step word implements a decrease by one for the chosen coordinates at each step.",
+      "definitions": "Fin d supplies the labels and the subtype Finset records a set of distinct coordinate indices.",
+      "dependencies": "The membership count uses List.countP on decidable membership in a finite subset.",
+      "hypotheses": "The subtype requires a nonempty set, and membership contributes exactly one decrement to that coordinate.",
+      "nonvacuity": "When the dimension is positive, choosing any single labelled coordinate gives an available step.",
+      "quantifiers": "At each step a subset of the d labelled coordinates can be chosen freely subject to nonemptiness.",
+      "scope_and_credit": "This clause is the stepping convention in OEIS A263160 NAME and the underlying array A263159.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last step each coordinate rises by at most one in decrement count, so none can exceed the height.",
+      "clause": "first-zero",
+      "conclusion": "At the full word some coordinate has decrement count exactly equal to the height, so that step is terminal.",
+      "definitions": "The remaining height at a prefix is the starting height minus that coordinate’s decrement count.",
+      "dependencies": "The predicate applies the membership count to List.take for every prefix and to the complete word at the end.",
+      "hypotheses": "For positive dimension and height, each proper prefix has all decrement counts strictly below the height.",
+      "nonvacuity": "A word that repeatedly decrements a fixed coordinate until it reaches zero satisfies the terminal test.",
+      "quantifiers": "All coordinates are checked at every strict prefix, and at least one coordinate must hit zero at the end.",
+      "scope_and_credit": "The NAME line specifies first arrival at zero in any coordinate for the A263160 path count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-parameter case lies at length zero, and in the positive case the length bound includes the final step.",
+      "clause": "ordered-words",
+      "conclusion": "Summing the finite cardinalities by length counts each distinct ordered terminal word once.",
+      "definitions": "List.ofFn reads each function as a word ordered by its position in the finite index set.",
+      "dependencies": "The pinned first_zero_length_bound gives length at most d times (h minus one) plus one when both parameters are positive.",
+      "hypotheses": "Each counted function must satisfy FirstZero, and the range includes every length from zero through d times h.",
+      "nonvacuity": "Before the terminal step at most d times h minus d coordinate decrements are available, so the finite sum is exhaustive.",
+      "quantifiers": "For each admissible length t, the finite count ranges over all functions from Fin t to the step type.",
+      "scope_and_credit": "The finite word representation preserves labelled coordinates and the ordinary order of the source paths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero parameter the rule uses the empty word without requiring a coordinate to witness the stopping event.",
+      "clause": "zero-index",
+      "conclusion": "There is one empty indexed word, giving a diagonal count of one at zero.",
+      "definitions": "The immediate-stop branch of FirstZero tests whether the whole word equals the empty list.",
+      "dependencies": "Pairing the empty-word predicate with the singleton length range in paths yields the source initial value.",
+      "hypotheses": "When either argument is zero, the branch is taken and the range of the sum permits only length zero.",
+      "nonvacuity": "The empty function from Fin zero exists even when the step type has no elements.",
+      "quantifiers": "The zero index is included in the count and corresponds to dimension zero and starting height zero.",
+      "scope_and_credit": "A263160 FORMULA explicitly gives a(0)=1, and the archive records the immediate empty path convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the same predicate applies, while higher dimension permits simultaneous first zeros.",
+      "clause": "simultaneous-zero",
+      "conclusion": "The subtype counted by Fintype.card counts one element for the word when its terminal predicate holds.",
+      "definitions": "A terminal path is represented by one ordered word, with FirstZero a proposition about that word.",
+      "dependencies": "The terminal existential belongs to a proposition, so the finite count does not enumerate its witnesses.",
+      "hypotheses": "Every prefix before the terminal step must keep all coordinates strictly above zero.",
+      "nonvacuity": "At positive height and dimension at least two, decrementing all coordinates together can end in several first zeros.",
+      "quantifiers": "The terminal test is existential over labelled coordinates and can have several witnesses for one word.",
+      "scope_and_credit": "The archive’s counting convention concerns simultaneous zero coordinates within the same terminal move.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean provides a value at the zero index, which is outside every sufficiently late positive tail used for convergence.",
+      "clause": "real-operations",
+      "conclusion": "The limit’s target is the real reciprocal of the natural logarithm at two.",
+      "definitions": "Real.rpow takes the real cast of the count and uses the reciprocal of the squared real index as exponent.",
+      "dependencies": "Mathlib supplies Real.rpow, Real.log, Tendsto and the real neighborhood filter.",
+      "hypotheses": "For positive indices the real index and its square are nonzero, and the natural logarithm of two is positive.",
+      "nonvacuity": "A positive count exists at positive indices and the logarithm at two gives a defined, positive limiting constant.",
+      "quantifiers": "Every index in the limiting function is natural, while all arithmetic in its value is real.",
+      "scope_and_credit": "The signed OEIS conjecture uses the root expression and log of two with the conventions recorded in the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Comparing the naturals and their positive tail leaves the convergence assertion unchanged at its starting boundary.",
+      "clause": "root-limit",
+      "conclusion": "The proposition affirms convergence to 1 divided by the natural logarithm of two as requested.",
+      "definitions": "The limiting function raises the diagonal count to the reciprocal of the squared index and divides the result by the index.",
+      "dependencies": "The frozen target uses Mathlib and the local diagonal definition, and the separately pinned theorem has the same conclusion.",
+      "hypotheses": "The goal has no additional assumptions about the dimension, the terminal word or any subsequence.",
+      "nonvacuity": "Positive indices are cofinal, and each such index has at least one valid diagonal path.",
+      "quantifiers": "Tendsto atTop over the natural numbers expresses convergence along all sufficiently large positive indices.",
+      "scope_and_credit": "The conjecture signed on 9 November 2026 is the root-limit target later proved by TrureTuring diagonal_limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9517d17cefc8957e78206f0dca4ee917252fc817f2b31e86a9245af1cb98e898",
+  "repository": "lean4human/L4H-20261210-143820-ECFA-oeis-a263160-first-zero-diagonal-limit",
+  "reviewer_operation": "site-review-1VugQ6K8Y2xUGzCGaEfkls1HtRsjYCeq0HzYpArN7sE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the growing diagonal, the labelled step, the first-zero rule, the exhaustive ordered-word count, the zero-index convention, simultaneous termination, the real operations and the unconditional limit on the positive tail. Together they match the signed A263160 revision 21 conjecture and the counting convention in the frozen manuscript and Target.lean.",
+  "source_digest": "42245f94a807d7ee53ba16dd9b0150ee60ab47bcd7bc579776d10418a130dea6",
+  "target_id": "proposition"
+}

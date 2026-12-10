@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, let $a(n)$ count the lattice paths that start at $(n,\\ldots,n)$ in $n$ labelled coordinates.",
+      "id": "diagonal-count",
+      "lean_fragment": "noncomputable def A263160Target.a (n : ℕ) : ℕ := A263160Target.paths n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each step decreases the coordinates in a nonempty subset by one and leaves the others unchanged.",
+      "id": "labelled-step",
+      "lean_fragment": "abbrev A263160Target.Step (d : ℕ) := {s : Finset (Fin d) // s.Nonempty}\n\ndef A263160Target.decrements {d : ℕ} (w : List (A263160Target.Step d)) (i : Fin d) : ℕ :=\n  w.countP (fun s => decide (i ∈ s.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path stops as soon as any coordinate is zero.",
+      "id": "first-zero",
+      "lean_fragment": "    (∀ r < w.length, ∀ i, A263160Target.decrements (w.take r) i < h) ∧\n      ∃ i, A263160Target.decrements w i = h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paths are distinguished by their ordered sequences of steps.",
+      "id": "ordered-words",
+      "lean_fragment": "noncomputable def A263160Target.paths (d h : ℕ) : ℕ := by\n  classical\n  exact ∑ t ∈ Finset.range (d * h + 1),\n    Fintype.card {w : Fin t → A263160Target.Step d // A263160Target.FirstZero h (List.ofFn w)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $n=0$, the empty path gives $a(0)=1$.",
+      "id": "zero-index",
+      "lean_fragment": "def A263160Target.FirstZero {d : ℕ} (h : ℕ) (w : List (A263160Target.Step d)) : Prop :=\n  if h = 0 ∨ d = 0 then w = [] else\n    (∀ r < w.length, ∀ i, A263160Target.decrements (w.take r) i < h) ∧\n      ∃ i, A263160Target.decrements w i = h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A step that brings several coordinates to zero produces a single terminal path.",
+      "id": "simultaneous-zero",
+      "lean_fragment": "    (∀ r < w.length, ∀ i, A263160Target.decrements (w.take r) i < h) ∧\n      ∃ i, A263160Target.decrements w i = h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula uses real exponentiation, and $\\log$ is the natural logarithm.",
+      "id": "real-operations",
+      "lean_fragment": "  Tendsto (fun n : ℕ => Real.rpow (A263160Target.a n : ℝ) (1 / (n : ℝ) ^ 2) / (n : ℝ))\n    atTop (nhds (1 / Real.log 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the following limit holds as $n$ runs through the positive integers.\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)^{1/n^2}}{n}=\\frac{1}{\\log 2}.$$",
+      "id": "root-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => Real.rpow (A263160Target.a n : ℝ) (1 / (n : ℝ) ^ 2) / (n : ℝ))\n    atTop (nhds (1 / Real.log 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57d63cee57cc674f77f66b4c7f51b2d8f478b544",
+  "reading": {
+    "en": {
+      "contribution": "The formalization counts labelled ordered paths with immediate stopping and states the real limit over the entire natural tail. The accompanying solution identifies the counts and applies the pinned theorem.",
+      "credit": "Václav Kotěšovec signed the OEIS A263160 limit conjecture on 9 November 2026. Alois P. Heinz authored the sequence entry. The pinned TrureTuring declaration supplies a proof of that limit.",
+      "motivation": "Both the number of coordinates and the starting height increase with the index. The conjecture identifies the scale of the root of the count for that growing diagonal.",
+      "statement": "For each natural number $n$, let $a(n)$ count the lattice paths that start at $(n,\\ldots,n)$ in $n$ labelled coordinates. Each step decreases the coordinates in a nonempty subset by one and leaves the others unchanged. The path stops as soon as any coordinate is zero. Paths are distinguished by their ordered sequences of steps. Prove that the following limit holds as $n$ runs through the positive integers.\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)^{1/n^2}}{n}=\\frac{1}{\\log 2}.$$",
+      "title": "Kotěšovec’s conjecture on the diagonal first-zero lattice path limit"
+    },
+    "zh": {
+      "contribution": "Lean 以有标号的有序步序列刻画立即停止的格路径，并给出沿全体自然数尾部的实数极限。解答通过计数等价应用固定定理。",
+      "credit": "瓦茨拉夫·科捷绍韦茨于 2026 年 11 月 9 日署名提出 OEIS A263160 的极限猜想。阿洛伊斯·海因茨撰写数列条目。固定的 TrureTuring 声明证明这一极限。",
+      "motivation": "维数和起始高度随下标同时增长。猜想确定格路径计数在这一对角情形下的方根增长尺度。",
+      "statement": "对每个自然数 $n$，令 $a(n)$ 为从 $n$ 个有标号坐标组成的点 $(n,\\ldots,n)$ 出发的格路径数。每一步选取一个非空坐标子集，将其中的坐标各减一，其余坐标保持原值。任一坐标首次达到零时，路径立即停止。路径按有序步序列区分。证明当 $n$ 遍历正整数并趋于无穷时，下列极限成立。\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)^{1/n^2}}{n}=\\frac{1}{\\log 2}.$$",
+      "title": "科捷绍韦茨的首次触零格路径对角极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-143820-ECFA-oeis-a263160-first-zero-diagonal-limit",
+  "review_scope": {
+    "boundary_cases": "At zero the empty path is counted exactly once. Simultaneous first zeros are counted as a single word. Eventual convergence only uses the positive tail.",
+    "correspondence": {
+      "conclusion": "The natural-index real function given by a(n) to the power 1/n², divided by n, converges to the reciprocal of the natural logarithm of two.",
+      "correspondence": "The frozen definitions implement the literal word count and its diagonal, and the positive tail has the same atTop limit as the full natural indexing in Lean.",
+      "definitions": "A step is a nonempty finite set of coordinate labels. A path is a finite ordered word whose strict prefixes keep all heights positive and whose last step first reaches zero in at least one coordinate.",
+      "hypotheses": "Dimension and common starting height agree with the natural index. The empty path gives the zero-index value. The convergence assertion uses the positive tail.",
+      "reviewer": "site-review-1VugQ6K8Y2xUGzCGaEfkls1HtRsjYCeq0HzYpArN7sE",
+      "scope": "The target is the historical root limit over the full growing diagonal. Later leading-term assertions for A263160 and the endpoint sequence A262810 are separate targets.",
+      "source_statement": "The historical A263160 revision 21 conjecture asks for the diagonal first-zero path root limit. The archive preserves the signed line and the OEIS entry specifies the path count."
+    },
+    "dependencies": "The frozen statement imports Mathlib for the finite cardinalities and real limit. The solution candidate separately imports the fixed TrureTuring theorem and transports its count along an explicit equivalence.",
+    "domains": "Indices, dimensions, heights and counts are natural numbers. Coordinate labels lie in Fin d. The exponent, normalizing factor and limit are real.",
+    "nonvacuity": "At a positive index n, the word that decrements every coordinate at each of n steps has positive heights at every proper prefix and reaches zero at step n.",
+    "preparer": "site-publication-57d63cee57cc674f77f66b4c7f51b2d8f478b544",
+    "reviewer": "site-review-1VugQ6K8Y2xUGzCGaEfkls1HtRsjYCeq0HzYpArN7sE",
+    "source_sha256": "42245f94a807d7ee53ba16dd9b0150ee60ab47bcd7bc579776d10418a130dea6",
+    "target_digest": "68733bc118b92ae0e3c09929d137232f88c9fd8b1d0662c14a51095bb84413bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "A263160, revision 21, the line beginning “Conjecture” signed Vaclav Kotesovec, 9 November 2026. The history records its addition in revision 17 and removal in revision 22.",
+    "path": "README.md",
+    "prior_credit": "Alois P. Heinz authored the OEIS sequence entry in 2015. Václav Kotěšovec proposed the limit on 9 November 2026. The cited TrureTuring theorem proves the stated limit for the first-zero count.",
+    "revision": "57d63cee57cc674f77f66b4c7f51b2d8f478b544",
+    "sha256": "42245f94a807d7ee53ba16dd9b0150ee60ab47bcd7bc579776d10418a130dea6"
+  },
+  "source_digest": "42245f94a807d7ee53ba16dd9b0150ee60ab47bcd7bc579776d10418a130dea6",
+  "sources": {
+    "README.md": {
+      "sha256": "42245f94a807d7ee53ba16dd9b0150ee60ab47bcd7bc579776d10418a130dea6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\nopen Filter\n\nabbrev A263160Target.Step (d : ℕ) := {s : Finset (Fin d) // s.Nonempty}\n\ndef A263160Target.decrements {d : ℕ} (w : List (A263160Target.Step d)) (i : Fin d) : ℕ :=\n  w.countP (fun s => decide (i ∈ s.val))\n\ndef A263160Target.FirstZero {d : ℕ} (h : ℕ) (w : List (A263160Target.Step d)) : Prop :=\n  if h = 0 ∨ d = 0 then w = [] else\n    (∀ r < w.length, ∀ i, A263160Target.decrements (w.take r) i < h) ∧\n      ∃ i, A263160Target.decrements w i = h\n\nnoncomputable def A263160Target.paths (d h : ℕ) : ℕ := by\n  classical\n  exact ∑ t ∈ Finset.range (d * h + 1),\n    Fintype.card {w : Fin t → A263160Target.Step d // A263160Target.FirstZero h (List.ofFn w)}\n\nnoncomputable def A263160Target.a (n : ℕ) : ℕ := A263160Target.paths n n\n\n/-- The real root limit of the diagonal first-zero path count. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => Real.rpow (A263160Target.a n : ℝ) (1 / (n : ℝ) ^ 2) / (n : ℝ))\n    atTop (nhds (1 / Real.log 2))\n",
+    "state": "preparing",
+    "target_digest": "68733bc118b92ae0e3c09929d137232f88c9fd8b1d0662c14a51095bb84413bd"
+  },
+  "target_id": "proposition"
+}
