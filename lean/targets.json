@@ -24,6 +24,30 @@
           "value": "该极限给出维数和起始高度同步增长时，路径数的 $n^2$ 次方根的主阶。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the empty path is counted exactly once. Simultaneous first zeros are counted as a single word. Eventual convergence only uses the positive tail.",
+        "correspondence": {
+          "conclusion": "The natural-index real function given by a(n) to the power 1/n², divided by n, converges to the reciprocal of the natural logarithm of two.",
+          "correspondence": "The frozen definitions implement the literal word count and its diagonal, and the positive tail has the same atTop limit as the full natural indexing in Lean.",
+          "definitions": "A step is a nonempty finite set of coordinate labels. A path is a finite ordered word whose strict prefixes keep all heights positive and whose last step first reaches zero in at least one coordinate.",
+          "hypotheses": "Dimension and common starting height agree with the natural index. The empty path gives the zero-index value. The convergence assertion uses the positive tail.",
+          "reviewer": "site-review-1VugQ6K8Y2xUGzCGaEfkls1HtRsjYCeq0HzYpArN7sE",
+          "scope": "The target is the historical root limit over the full growing diagonal. Later leading-term assertions for A263160 and the endpoint sequence A262810 are separate targets.",
+          "source_statement": "The historical A263160 revision 21 conjecture asks for the diagonal first-zero path root limit. The archive preserves the signed line and the OEIS entry specifies the path count."
+        },
+        "dependencies": "The frozen statement imports Mathlib for the finite cardinalities and real limit. The solution candidate separately imports the fixed TrureTuring theorem and transports its count along an explicit equivalence.",
+        "domains": "Indices, dimensions, heights and counts are natural numbers. Coordinate labels lie in Fin d. The exponent, normalizing factor and limit are real.",
+        "evidence": {
+          "audit_sha256": "43e323d1d5692c5e79ee99d0c48d96444b3ef3fc20394ac46d94b68e957b8cc9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9517d17cefc8957e78206f0dca4ee917252fc817f2b31e86a9245af1cb98e898"
+        },
+        "nonvacuity": "At a positive index n, the word that decrements every coordinate at each of n steps has positive heights at every proper prefix and reaches zero at step n.",
+        "preparer": "site-publication-57d63cee57cc674f77f66b4c7f51b2d8f478b544",
+        "reviewer": "site-review-1VugQ6K8Y2xUGzCGaEfkls1HtRsjYCeq0HzYpArN7sE",
+        "source_sha256": "42245f94a807d7ee53ba16dd9b0150ee60ab47bcd7bc579776d10418a130dea6",
+        "target_digest": "68733bc118b92ae0e3c09929d137232f88c9fd8b1d0662c14a51095bb84413bd"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "57d63cee57cc674f77f66b4c7f51b2d8f478b544",
         "sha256": "42245f94a807d7ee53ba16dd9b0150ee60ab47bcd7bc579776d10418a130dea6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "68733bc118b92ae0e3c09929d137232f88c9fd8b1d0662c14a51095bb84413bd"
     }
   }
