@@ -16,11 +16,14 @@ private theorem a263160Target_paths_eq (d h : ℕ) : A263160Target.paths d h = p
   unfold A263160Target.paths paths
   refine Finset.sum_congr rfl ?_
   intro t _
-  exact Fintype.card_congr
-    { toFun := fun w => ⟨w.val, (stoppingRule (List.ofFn w.val)).mp w.property⟩
-       invFun := fun w => ⟨w.val, (stoppingRule (List.ofFn w.val)).mpr w.property⟩
-       left_inv := fun _ => Subtype.ext rfl
-       right_inv := fun _ => Subtype.ext rfl }
+  let wordEquiv :
+      {w : Fin t → A263160Target.Step d // A263160Target.FirstZero h (List.ofFn w)} ≃
+      {w : Fin t → Step d // FirstZero h (List.ofFn w)} :=
+    { toFun := fun w => ⟨w.val, (stoppingRule (List.ofFn w.val)).mp w.property⟩,
+      invFun := fun w => ⟨w.val, (stoppingRule (List.ofFn w.val)).mpr w.property⟩,
+      left_inv := fun _ => Subtype.ext rfl,
+      right_inv := fun _ => Subtype.ext rfl }
+  exact Fintype.card_congr wordEquiv
 
 theorem wishpool_solution : wishpool_target_prop := by
   simpa only [wishpool_target_prop, A263160Target.a, a, a263160Target_paths_eq] using diagonal_limit
